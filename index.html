@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OEE · Carretes de madera</title><link rel=stylesheet href="style.css"></head>
+<body>
+<header><h1 id=title></h1><p id=byline></p>
+<div class="row controls"><button id=play class=yellow></button><div class=seg id=speeds></div><select id=preset></select><button id=restart data-t="Reiniciar|Restart"></button><button id=demo data-t="Modo demostración|Demo mode"></button><button id=welcomeBtn data-t="Bienvenida|Welcome"></button><button id=guide data-t="Guía de uso|User guide"></button><button id=gloss data-t="Glosario y fórmulas|Glossary and formulas"></button><div class=seg><button id=es>ES</button><button id=en>EN</button></div></div></header>
+<div id=note></div>
+<main>
+<div class=grid>
+<section id=view>
+<div id=stage><canvas id=floor></canvas>
+<div id=tag>Dr. Juan Baldemar Garza Villegas</div>
+<div id=hud></div><div id=alert></div><div id=demoBtns><button id=demoplay></button><button id=exit data-t="Salir|Exit"></button></div><div id=cams></div></div>
+<div id=walk hidden></div>
+<div class="pad row"><div class=seg><button id=three class=on>3D</button><button id=two data-t="Plano 2D|2D plan"></button></div>
+<div class=seg><button id=less>−</button><button id=home>◎</button><button id=more>＋</button></div>
+<select id=zones></select>
+<label><span data-t="Luz|Light"></span> <select id=light></select></label><label><span data-t="Intensidad|Intensity"></span> <input id=intensity type=range min=60 max=130 value=100></label>
+<label><span data-t="Color|Color"></span> <select id=color></select></label>
+<label><span data-t="Etiquetas|Labels"></span> <select id=labels></select></label>
+<label><input id=heat type=checkbox><span data-t="Mapa de pérdidas|Loss heatmap"></span></label>
+<label><input id=presence type=checkbox><span data-t="Luz por presencia|Occupancy lighting"></span></label>
+<label><span data-t="Calidad|Quality"></span> <select id=res></select></label>
+<button id=full data-t="Pantalla completa|Full screen"></button><button id=photo data-t="Guardar imagen|Save image"></button>
+<small id=hint data-t="Arrastre para girar e inclinar. Use la rueda o los botones para acercar. Seleccione una máquina para ver su actividad.|Drag to rotate and tilt. Zoom with the wheel or buttons. Select a machine to inspect its activity."></small>
+<div id=keys class=row></div></div>
+</section>
+<aside><nav id=tabs></nav><div class=pad id=panel></div></aside>
+</div>
+<section><div class=between><h2 data-t="Producción del turno|Shift production"></h2><button id=download data-t="Exportar turno CSV|Export shift CSV"></button></div><div id=tiles></div><div id=progress></div></section>
+<section><div class=between><h2 data-t="Las seis grandes pérdidas del OEE|The six big OEE losses"></h2><select id=period></select></div><div class=half><div id=loss></div><div><h3 data-t="Tendencia del OEE · ventana de 60 min|OEE trend · 60-minute window"></h3><div id=plot></div><div id=summary class=notice></div></div></div><div id=balance class=soft></div></section>
+<section><div class=between><h2 data-t="Flujo de materiales y capacidad|Material flow and capacity"></h2><button id=route data-t="Ver receta de ensamble|Assembly requirements"></button></div>
+<div class=scroll id=buffers></div><h3 data-t="Tiempo por estación|Time by station"></h3><div id=util></div><div id=problem class=notice></div></section>
+<div class=half><section><h2 data-t="Calidad de primera pasada|First-pass quality"></h2><div id=quality></div><div class=scroll id=pieces></div></section><section><h2 data-t="Mantenimiento y confiabilidad|Maintenance and reliability"></h2><div id=reliability></div><div id=faults class=scroll></div></section></div>
+<section id=worksheet><div class=between><h2 data-t="Hoja de registro OEE · ATE 2023|OEE record sheet · ATE 2023"></h2><button id=print data-t="Imprimir o guardar PDF|Print or save PDF"></button></div><div id=sheet></div></section>
+<section><h2 data-t="Experimento de escenarios|Scenario experiment"></h2><p data-t="Compare turnos de ocho horas. Cada réplica usa la misma semilla en todos los escenarios. Puede simular sus parámetros sin interrumpir el turno visible.|Compare eight-hour shifts. Each replication uses the same seed across scenarios. Test your settings without interrupting the live shift."></p>
+<div id=choices class=row></div><div class=row><label><span data-t="Réplicas|Replications"></span> <select id=reps><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label><button class=primary id=run data-t="Correr experimento|Run experiment"></button><button id=csv disabled data-t="Descargar CSV|Download CSV"></button></div><div id=results aria-live=polite></div></section>
+<section><h2 data-t="Recorrido guiado del proceso|Guided process tour"></h2><p data-t="Cada paso enfoca una estación y filtra los eventos de la línea.|Each step focuses on a station and filters line events."></p><div id=stops class=row></div></section>
+<details><summary data-t="Supuestos, metodología y referencias|Assumptions, methods and references"></summary><div id=method></div><div id=sources></div></details>
+<footer><strong id=creator></strong><p id=rights></p><button id=rightsBtn data-t="Derechos y uso académico|Rights and academic use"></button></footer>
+</main><dialog id=welcome aria-labelledby=welcomeTitle>
+<div class=between><b style="color:#12568c">OEE · 3D</b><div class=row><button id=welcomeEs>Español</button><button id=welcomeEn>English</button></div></div>
+<h2 id=welcomeTitle data-t="¿Dónde pierde tiempo la línea de carretes de madera?|Where does the wooden reel line lose time?"></h2>
+<p data-t="Siga un turno de 06:00 a 14:00, desde el corte de la madera hasta la inspección final. Identifique cuál de las seis grandes pérdidas reduce más el OEE.|Follow a shift from 06:00 to 14:00, from cutting lumber to final inspection. Find which of the six big losses reduces OEE the most."></p>
+<div id=welcomeEq><strong>OEE</strong> = <span data-t="Disponibilidad|Availability"></span> × <span data-t="Desempeño|Performance"></span> × <span data-t="Calidad|Quality"></span></div>
+<p data-t="Para empezar, simule una avería en Parámetros y observe cuándo afecta la salida de carretes conformes.|Start by triggering a breakdown in Parameters and watch when it affects the output of good reels."></p>
+<div class=row id=entry><button id=explore autofocus data-t="Explorar simulador|Explore simulator"></button><button id=openGuide data-t="Abrir guía|Open guide"></button></div>
+<small id=welcomeRights></small></dialog>
+<dialog id=modal><div class=between><h2 id=helpTitle></h2><button id=close data-t="Cerrar|Close"></button></div><div class=row id=helpTabs></div><div id=helpBody></div></dialog>
+<script src=model.js></script><script src=content.js></script><script src=scene.js></script><script src=app.js></script></body></html>
